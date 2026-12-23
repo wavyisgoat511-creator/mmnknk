@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MORNING MUSIC</title>
+<meta name="claude:search" content="ต้นแบบระบบขอเพลงหน้าเสาธงของโรงเรียน ส่งลิงก์ YouTube ดูคิวเพลง และลองหน้าแกนนำสำหรับอนุมัติเพลง แดชบอร์ดธีมม่วงเข้ม">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;--bg:#100C20;--side:#17112B;--card:#1B1530;--p:#9670FF;--g:#FFC400;--ok:#20D6A0;--no:#FF5C85;--t:#F5F1FF;--s:#A99CBD;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;font-family:Prompt,sans-serif;color:var(--t);background:var(--bg) linear-gradient(#9670ff0d 1px,transparent 1px) 0 0/32px 32px;display:flex;min-height:100vh}
+nav{width:200px;background:var(--side);padding:20px 12px;flex:none}main{flex:1;padding:20px;min-width:0}
+h1{font-size:18px;margin:0}h2{font-size:16px;margin:0 0 10px}
+button,input,select{font:inherit;color:var(--t);background:var(--side);border:1px solid #9670ff66;border-radius:10px;padding:7px 12px}
+button{cursor:pointer}.gold{background:var(--g);color:var(--bg);border:0;font-weight:600;box-shadow:0 0 18px #ffc40066}
+nav button{display:block;width:100%;text-align:left;margin-top:8px}.on{background:var(--p);color:var(--bg)}
+header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.card{background:var(--card);border:1px solid #9670ff55;border-radius:16px;padding:16px;margin-bottom:14px;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0}.grow{flex:1;min-width:140px}
+.sub{color:var(--s);font-size:13px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stats b{font-size:22px;color:var(--p);display:block}
+progress{width:100%;accent-color:var(--g)}a{color:var(--p)}
+dialog{background:var(--card);color:var(--t);border:1px solid var(--p);border-radius:16px;width:min(420px,92vw)}dialog input{width:100%;margin:8px 0}
+@media(max-width:700px){body{display:block}nav{width:auto;padding:12px}nav button{display:inline-block;width:auto}}
+body{background:var(--bg);background-image:linear-gradient(#9670ff09 1px,transparent 1px),linear-gradient(90deg,#9670ff09 1px,transparent 1px);background-size:24px 24px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;flex:none}
+nav{width:216px;position:sticky;top:0;height:100vh;border-right:1px solid #9670ff22}.brand{display:flex;gap:8px;align-items:center;color:var(--g);font-weight:600;padding:0 8px 14px}
+nav button{display:flex;gap:10px;align-items:center;background:none;border:0}nav button.on{background:var(--p);color:var(--bg);box-shadow:0 0 14px #9670ff66}
+button{transition:.2s}button:hover{transform:translateY(-1px);filter:brightness(1.2)}:focus-visible{outline:2px solid var(--g)}
+main{max-width:1280px;margin:0 auto;padding:20px 28px}header{align-items:center;border-bottom:1px solid #9670ff22;padding-bottom:12px}header b{font-size:13px}#ttl{margin-right:auto;font-size:16px}
+.hero{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:16px}.hero h2{font-size:30px;margin:0}
+.card{border-color:#9670ff33;box-shadow:0 8px 24px #0004}.now{display:flex;gap:22px;flex-wrap:wrap;padding:22px;background:linear-gradient(135deg,#261c49,var(--card))}
+.art{width:240px;max-width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;box-shadow:0 0 26px #9670ff55;display:grid;place-items:center;background:var(--side);color:var(--p)}
+.info{flex:1;min-width:220px}.info h3{font-size:22px;margin:8px 0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+progress{appearance:none;height:8px;border:0;border-radius:8px;overflow:hidden;background:#ffffff1a;margin-top:14px}progress::-webkit-progress-bar{background:#ffffff1a}progress::-webkit-progress-value{background:var(--g)}progress::-moz-progress-bar{background:var(--g)}
+.badge{display:inline-block;font-size:12px;border:1px solid;border-radius:20px;padding:1px 10px}.Pending{color:var(--g)}.Approved,.Playing{color:var(--ok)}.Rejected{color:var(--no)}
+.cta{display:inline-flex;gap:8px;align-items:center;font-size:18px;padding:12px 28px}.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.cols .row{border-radius:10px;padding:8px}.cols .row:hover{background:#9670ff14}.row img{border-radius:8px;width:80px}.num{width:22px;color:var(--p);font-weight:600}
+.empty{text-align:center;color:var(--s);padding:24px}.empty svg{width:36px;height:36px;display:block;margin:0 auto 8px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1000px){.cols{grid-template-columns:1fr}nav{width:68px}nav .lbl,.brand span{display:none}}
+@media(max-width:700px){nav{position:fixed;top:auto;bottom:0;left:0;right:0;width:auto;height:auto;z-index:5;display:flex;justify-content:center;background:#17112bee;backdrop-filter:blur(10px);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}.brand{display:none}#nav{display:flex;gap:6px}nav button{margin:0;flex-direction:column;gap:2px;font-size:12px}nav .lbl{display:block}main{padding:14px 14px 96px}.art{width:100%}}
+.lucide{width:18px;height:18px;stroke-width:1.9}nav .lucide{width:22px;height:22px}#nav button{margin-top:12px;padding:10px 14px}
+button{display:inline-flex;gap:7px;align-items:center;justify-content:center}button.on{box-shadow:0 0 10px #9670ff66}
+#adm{background:#9670ff1f;border-color:var(--p)}#adm:hover{background:var(--p);color:var(--bg)}#adm.in{color:var(--ok);border-color:var(--ok)}#adm.in:hover{background:var(--ok);color:var(--bg)}
+.card,.now,dialog{border-radius:16px}.card{padding:18px}h2{display:flex;gap:8px;align-items:center}.ctl{display:flex;gap:12px;margin-top:12px}.ctl button{width:46px;height:46px;border-radius:50%;padding:0}
+.badge{display:inline-flex;gap:5px;align-items:center}.badge .lucide{width:13px;height:13px}.Played,.Removed{color:var(--s)}
+.cols .card>.row{border-bottom:1px solid #9670ff22;border-radius:0}.row img{width:80px;aspect-ratio:16/9;object-fit:cover}.grow{font-weight:500}.grow .sub{font-weight:400}
+.disc .lucide{animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.disc .lucide{animation:none}}
+@media(min-width:701px) and (max-width:1000px){nav{z-index:6}#nav button{position:relative;justify-content:center}#nav button:hover .lbl,#nav button:focus-visible .lbl{display:block;position:absolute;left:58px;white-space:nowrap;background:var(--card);color:var(--t);border:1px solid var(--p);border-radius:8px;padding:4px 10px}}
+@media(max-width:700px){#nav button{margin:0}}
+</style></head><body>
+<nav><div class="brand" id="logo"></div><div id="nav"></div></nav>
+<main><header><b id="ttl"></b><span id="open"></span><button id="theme" type="button" aria-label="เปลี่ยนโหมดสี"></button><button id="adm"></button></header><div id="view"></div></main>
+<div class="card player-dock" id="yt" hidden><div class="dock-title"><div><b>กำลังเล่นบน MORNING MUSIC</b><p class="sub" id="yterr">เครื่องเล่นของแกนนำ</p></div><span class="live-dot" aria-label="player"></span></div><div id="ytp"></div></div>
+<dialog id="dlg"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const K='mm-web',$=i=>document.getElementById(i);
+const THEME_KEY='mm-theme';
+function applyTheme(mode){const v=mode==='light'?'light':'dark';document.body.dataset.theme=v;try{localStorage.setItem(THEME_KEY,v)}catch(e){}const b=$('theme');if(b){b.innerHTML=I(v==='light'?'moon':'sun');b.title=v==='light'?'เปลี่ยนเป็นโหมดมืด':'เปลี่ยนเป็นโหมดสว่าง';b.setAttribute('aria-label',b.title)}}
+const I=n=>`<i data-lucide="${n}"></i>`;
+try{applyTheme(localStorage.getItem(THEME_KEY)||'dark')}catch(e){applyTheme('dark')}
+const io=new MutationObserver(()=>{if(!window.lucide||!document.querySelector('i[data-lucide]'))return;io.disconnect();lucide.createIcons();watch()});
+const watch=()=>io.observe(document.body,{childList:true,subtree:true});watch();
+const MU='music-2',IC={home:'home',admin:'music-2',hist:'history'},SI={Pending:'clock-3',Approved:'circle-check',Rejected:'circle-x',Playing:'disc-3',Played:'history',Removed:'circle-minus'};
+const badge=r=>`<span class="badge ${r.status}">${I(SI[r.status])}${th[r.status]}</span>`;
+$('logo').innerHTML=I(MU)+'<span>MORNING MUSIC</span>';
+let S={open:true,req:[],q:[],now:null,play:false,sec:0},admin=false,page='home',f={t:'',s:''};
+// ใส่ค่าจาก Supabase ตรงนี้ (ห้ามใช้ secret หรือ service_role key)
+const SB_URL='https://liqyppwtbmbcpjrfckcm.supabase.co';
+const SB_KEY='sb_publishable_hZ2mdYx8c3LkDFyZBj2cZg_uX7JShEZ';
+const db=SB_URL.startsWith('https://')&&window.supabase?.createClient?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}}):null;
+let seen={},busy=0,timer,refreshTimer;
+// Database writes are serialized to prevent older snapshots overwriting newer actions.
+const load=()=>{};
+const stateOf=()=>({open:S.open,q:S.q,now:S.now,play:S.play,sec:S.sec,dur:S.dur||0});
+async function pull(){
+ if(!db||busy)return;
+ try {
+  const [a,b]=await Promise.all([
+   db.from('requests').select('id,data,created_at').order('created_at',{ascending:true}),
+   db.from('state').select('data').eq('id',1).maybeSingle()
+  ]);
+  if(busy)return;
+  if(a.error)return fail(a.error);
+  if(b.error)return fail(b.error);
+  if(!b.data)return fail({message:'ไม่พบแถว state id=1 กรุณารัน supabase-setup.sql ด้วยสิทธิ์ postgres'});
+  const raw=b.data.data||{};
+  const req=(a.data||[]).map(({id,data:d})=>{
+   d=d||{};const v=/^[\w-]{11}$/.test(String(d.v||''))?String(d.v):'';
+   const r={id:String(id),v,url:'https://www.youtube.com/watch?v='+v,title:String(d.title||'ไม่ทราบชื่อเพลง'),artist:String(d.artist||''),img:!!v,status:th[d.status]?d.status:'Pending',at:String(d.at||''),done:d.done?String(d.done):'',why:String(d.why||''),ok:d.ok===true};
+   seen[r.id]=JSON.stringify(r);return r;
+  });
+  const validIds=new Set(req.map(r=>r.id));
+  const q=Array.isArray(raw.q)?raw.q.map(String).filter(id=>validIds.has(id)):[];
+  const current=validIds.has(String(raw.now))?String(raw.now):null;
+  const next={open:raw.open!==false,req,q,now:current,play:!!raw.play&&!!current,sec:Math.max(0,Number(raw.sec)||0),dur:Math.max(0,Number(raw.dur)||0)};
+  S=next;lastDbError='';render();
+ } catch(e){fail(e)}
+}
+const soon=()=>{clearTimeout(timer);timer=setTimeout(pull,300)};
+let lastDbError='';
+const fail=(err)=>{const msg=err?.message||'กรุณาตรวจสอบ URL, Publishable key, ตาราง และ RLS ใน Supabase';if(msg===lastDbError&&$('dlg').open)return;lastDbError=msg;modal(`<h2>เชื่อมต่อฐานข้อมูลไม่สำเร็จ</h2><p>${esc(msg)}</p><p class="sub">ตรวจสอบตาราง requests และ state รวมถึงนโยบาย RLS ใน Supabase</p>${B('close','ปิด')} ${B('retry','ลองอีกครั้ง')}</p>`)};
+let chain=Promise.resolve();
+function save(){
+ render();if(!db||!admin)return;
+ const snapshot={...S,req:S.req.map(r=>({...r})),q:[...S.q]};
+ const rows=snapshot.req.map(r=>({id:r.id,data:{...r}}));
+ const st={open:snapshot.open,q:snapshot.q,now:snapshot.now,play:snapshot.play,sec:snapshot.sec,dur:snapshot.dur||0};
+ busy++;
+ chain=chain.then(async()=>{
+  if(rows.length){const x=await db.from('requests').upsert(rows,{onConflict:'id'});if(x.error)throw x.error;}
+  const y=await db.from('state').upsert({id:1,data:st},{onConflict:'id'});
+  if(y.error)throw y.error;
+ }).catch(fail).finally(()=>{busy=Math.max(0,busy-1);soon()});
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const R=id=>S.req.find(r=>r.id===id);
+const th={Pending:'รออนุมัติ',Approved:'อยู่ในคิว',Rejected:'ไม่อนุมัติ',Playing:'กำลังเล่น',Played:'เล่นแล้ว',Removed:'นำออกจากคิว'};
+const song=(r,x='')=>`<div class="row">${r.img?`<img src="https://i.ytimg.com/vi/${r.v}/mqdefault.jpg" alt="ภาพปก" width="112">`:''}<div class="grow">${esc(r.title)}<div class="sub">${esc(r.artist)} <a href="${r.url}" target="_blank" rel="noopener">ลิงก์ต้นฉบับ</a></div></div>${x}</div>`;
+const B=(a,l,id='',c='')=>`<button class="${c}" data-a="${a}" data-id="${id}">${l}</button>`;
+function vid(u){try{const x=new URL(u.trim()),h=x.hostname.replace(/^(www|m)\./,'');let v=null;if(h==='youtu.be')v=x.pathname.slice(1);else if(['youtube.com','music.youtube.com','m.youtube.com'].includes(h))v=x.searchParams.get('v')||(x.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]+)/)||[])[1];return /^[\w-]{11}$/.test(v)?v:null}catch(e){return null}}
+function render(){
+ applyTheme(document.body.dataset.theme||'dark');
+ $('nav').innerHTML=(admin?[['home','หน้าหลัก'],['admin','จัดการเพลง'],['hist','ประวัติคำขอ']]:[['home','หน้าหลัก'],['hist','ประวัติคำขอ']]).map(([p,l])=>B('page',I(IC[p])+`<span class="lbl">${l}</span>`,p,page===p?'on':'')).join('');
+ $('open').innerHTML=S.open?'<b style="color:var(--ok)">เปิดรับคำขอ</b>':'<b style="color:var(--no)">ปิดรับคำขอ</b>';
+ $('adm').innerHTML=I('shield-check')+(admin?'Admin · ออกจากระบบ':'Admin');$('adm').className=admin?'in':'';
+ $('ttl').textContent={home:'หน้าหลัก',admin:'จัดการเพลง',hist:'ประวัติคำขอ'}[page];
+ const n=R(S.now),q=S.q.map(R),pend=S.req.filter(r=>r.status==='Pending');
+ const icon=(a,d,t,c='')=>B(a,I(d)+`<span class="sr">${t}</span>`,'',c);
+ const empty=t=>`<div class="empty">${I(MU)}${t}</div>`;
+ const player=`<div class="card now">${n&&n.img?`<img class="art" src="https://i.ytimg.com/vi/${n.v}/hqdefault.jpg" alt="ภาพปก">`:`<div class="art">${I(MU)}</div>`}<div class="info">${n?`<span class="badge ${S.play?'Playing disc':'Pending'}">${I(S.play?'disc-3':'pause')}${S.play?'PLAYING':'PAUSED'}</span><h3>${esc(n.title)}</h3><div class="sub">${esc(n.artist)} <a href="${n.url}" target="_blank" rel="noopener">ลิงก์ต้นฉบับ</a></div><progress id="bar" max="180" value="${S.sec}"></progress><div class="sub" id="time"></div>`:'<h3>ยังไม่มีเพลงที่กำลังเล่น</h3><p class="sub">เพลงที่แกนนำอนุมัติจะแสดงที่นี่</p>'}${admin?'<div class="ctl">'+B('play',I(S.play?'pause':'play')+`<span class="sr">${S.play?'หยุดชั่วคราว':'เล่น'}</span>`,'','gold')+' '+B('stop',I('square')+'<span class="sr">หยุดเพลง</span>')+' '+B('skip',I('skip-forward')+'<span class="sr">ข้ามเพลง</span>')+'</div>':''}</div></div>`;
+ let h='';
+ if(page==='home'){const d=new Date().toLocaleDateString('th-TH',{dateStyle:'full'});
+ h=`<div class="hero"><div><h2>MORNING MUSIC</h2><div class="sub">ระบบจัดการเพลงกิจกรรมหน้าเสาธง<br>${d}</div></div>${S.open?B('ask',I('plus')+' ขอเพลง','','gold cta'):''}</div>${player}<div class="cols"><div class="card"><h2>${I('list-music')}คิวเพลงถัดไป</h2>${q.map((r,i)=>`<div class="row"><span class="num">${i+1}</span><div class="grow">${song(r,`<span class="badge Approved">${I('circle-check')}รอเล่น</span>`)}</div></div>`).join('')||empty('ยังไม่มีเพลงในคิว')}</div><div class="card"><h2>${I('history')}สถานะคำขอ</h2>${admin?B('wipe',I('trash-2')+'ล้างสถานะคำขอ'):''}<p class="Pending">รออนุมัติ ${pend.length} เพลง</p>${S.req.slice(-5).reverse().map(r=>song(r,badge(r))).join('')||empty('ยังไม่มีคำขอ')}</div></div>`}
+ if(page==='admin'&&admin)h=`<div class="stats">${[['กำลังเล่น',n?1:0],['ในคิว',q.length],['รออนุมัติ',pend.length],['อนุมัติแล้ว',S.req.filter(r=>r.ok).length],['ปฏิเสธ',S.req.filter(r=>r.status==='Rejected').length]].map(([l,v])=>`<div class="card">${l}<b>${v}</b></div>`).join('')}</div>${B('toggle',S.open?'ปิดรับคำขอ':'เปิดรับคำขอ')}<p></p>${player}<div class="card"><h2>คำขอที่รออนุมัติ</h2>${pend.map(r=>song(r,`<span class="sub">${r.at}</span>`+B('ok',I('circle-check')+'อนุมัติ',r.id,'gold')+B('no',I('circle-x')+'ไม่อนุมัติ',r.id))).join('')||'<p class="sub">ไม่มีคำขอใหม่</p>'}</div><div class="card"><h2>จัดการคิว</h2>${q.map((r,i)=>song(r,B('up',I('arrow-up')+'<span class="sr">เลื่อนขึ้น</span>',r.id)+B('down',I('arrow-down')+'<span class="sr">เลื่อนลง</span>',r.id)+B('del',I('trash-2')+'ลบ',r.id))).join('')||'<p class="sub">คิวว่าง</p>'}${q.length?B('clear','ล้างคิว'):''}</div>`;
+ if(page==='hist'){const l=S.req.filter(r=>r.title.toLowerCase().includes(f.t.toLowerCase())&&(!f.s||r.status===f.s||(f.s==='Approved'&&r.ok))).reverse();
+ h=`<div class="card"><h2>ประวัติคำขอ</h2>${admin?B('wipe',I('trash-2')+'ล้างสถานะคำขอ')+'<p></p>':''}<input id="ft" placeholder="ค้นหาชื่อเพลง" value="${esc(f.t)}"> <select id="fs">${['','Pending','Approved','Rejected'].map(v=>`<option value="${v}" ${f.s===v?'selected':''}>${v?th[v]:'ทุกสถานะ'}</option>`).join('')}</select>${l.map(r=>song(r,`<div>${badge(r)}<div class="sub">ส่ง ${r.at}${r.done?'<br>พิจารณา '+r.done+' โดยแกนนำ':''}${r.why?'<br>เหตุผล: '+esc(r.why):''}</div></div>`)).join('')||'<p class="sub">ไม่พบคำขอ</p>'}</div>`}
+ $('view').innerHTML=h;tick();sync();
+}
+function tick(){if(!$('bar'))return;const m=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');$('bar').max=S.dur||1;$('bar').value=S.sec;$('time').textContent=m(S.sec)+' / '+(S.dur?m(S.dur):'--:--')}
+let yt,ready=false,cur=null;
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytp',{width:'100%',height:160,playerVars:{playsinline:1,enablejsapi:1,rel:0},events:{
+ onReady:()=>{ready=true;sync()},
+ onStateChange:e=>{if(!admin||!cur)return;load();if(cur!==S.now)return;
+  if(e.data===0){next();save()}else if((e.data===1&&!S.play)||(e.data===2&&S.play)){S.play=e.data===1;save()}},
+ onError:()=>{if(!admin||!cur)return;load();if(cur!==S.now)return;$('yterr').textContent='เพลง “'+R(cur).title+'” เล่นในหน้าเว็บไม่ได้ จึงข้ามไป';next();save()}}})};
+function sync(){const r=admin&&R(S.now);$('yt').hidden=!(admin&&r);if(!ready)return;
+ if(!r){if(cur){cur=null;yt.stopVideo()}return}
+ if(cur!==S.now){cur=S.now;yt[S.play?'loadVideoById':'cueVideoById'](r.v)}
+ else{const st=yt.getPlayerState();if(S.play&&st!==1&&st!==3)yt.playVideo();else if(!S.play&&(st===1||st===3))yt.pauseVideo()}}
+function next(){if(R(S.now))R(S.now).status='Played';S.now=S.q.shift()||null;if(S.now)R(S.now).status='Playing';S.sec=0;S.dur=0;S.play=!!S.now}
+function modal(h){$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal()}
+let draft;
+async function wipe(){const ids=S.req.filter(r=>['Played','Rejected','Removed'].includes(r.status)).map(r=>r.id);
+ if(!admin||!db||!ids.length)return;await chain;
+ const {error}=await db.from('requests').delete().in('id',ids);
+ if(error)return fail(error);S.req=S.req.filter(r=>!ids.includes(r.id));render();soon()}
+async function send(){
+ if(!db||!draft)return fail({message:'ยังไม่ได้เชื่อมต่อฐานข้อมูล หรือไม่มีข้อมูลเพลง'});
+ try{
+  const {data:stateRow,error:stateError}=await db.from('state').select('data').eq('id',1).single();
+  if(stateError)throw stateError;
+  if(stateRow?.data?.open===false){S.open=false;render();return modal(`<p>ขณะนี้ปิดรับคำขอเพลงแล้ว</p>${B('close','ปิด')}`)}
+  const {data:existing,error:readError}=await db.from('requests').select('id,data');
+  if(readError)throw readError;
+  if((existing||[]).some(x=>x.data?.v===draft.v && ['Pending','Approved','Playing'].includes(x.data?.status)))
+   return modal(`<p>เพลงนี้มีคำขอหรืออยู่ในคิวแล้ว</p>${B('close','ปิด')}`);
+  const r={...draft,id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.floor(Math.random()*100000)),status:'Pending',at:now(),done:'',why:'',ok:false};
+  const {error}=await db.from('requests').insert({id:r.id,data:r});
+  if(error)throw error;
+  draft=null;modal(`<p>ส่งคำขอเพลงเรียบร้อยแล้ว กรุณารอแกนนำพิจารณา</p>${B('close','ปิด')}`);soon();
+ }catch(e){fail(e)}
+}
+async function login(){
+ const username=$('em').value.trim();
+ const password=$('pw').value;
+ if(username!=='Nongtar'||password!=='@morningmusic@nk'){
+  $('le').textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง กรุณาลองอีกครั้ง';return;
+ }
+ admin=true;page='admin';$('dlg').close();await pull();render();
+}
+const askForm=(m='')=>modal(`<h2>ขอเพลง</h2>วางลิงก์ YouTube หรือ YouTube Music ที่ต้องการขอเพลง<input id="url" placeholder="วางลิงก์เพลงที่นี่..."><p style="color:var(--no)">${m}</p>${B('check','ตรวจสอบเพลง','','gold')} ${B('close','ยกเลิก')}`);
+const jsonp=u=>new Promise(done=>{const n='mm'+Date.now(),t=document.createElement('script');
+ const end=x=>{clearTimeout(w);delete window[n];t.remove();done(x)},w=setTimeout(end,8000,null);
+ window[n]=end;t.onerror=()=>end(null);t.src='https://noembed.com/embed?url='+encodeURIComponent(u)+'&callback='+n;document.head.append(t)});
+async function check(){const v=vid($('url').value);if(!v)return askForm('ลิงก์ไม่ถูกต้องหรือไม่รองรับ');
+ const url='https://www.youtube.com/watch?v='+v;draft={url,v,title:'วิดีโอรหัส '+v,artist:'ยังไม่ได้ดึงชื่อช่อง'};let got=false;
+ modal('<p>กำลังดึงข้อมูลเพลง...</p>');
+ let j=null;
+ try{const r=await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent(url),{signal:AbortSignal.timeout(8000)});if(r.ok)j=await r.json()}catch(e){}
+ if(!j||!j.title)j=await jsonp(url);
+ if(j&&j.title){draft.title=j.title;draft.artist=j.author_name;got=true}
+ draft.img=true;
+ modal(`<h2>ตรวจสอบข้อมูลเพลงของคุณ</h2>${got?'':'<p style="color:var(--g)">ดึงชื่อเพลงไม่สำเร็จ กรุณาตรวจจากภาพปกหรือลิงก์ต้นฉบับ</p>'}${song(draft)}<p>เพลงนี้ถูกต้องหรือไม่?</p>${B('send','ถูกต้อง ยืนยันขอเพลง','','gold')} ${B('ask','แก้ไขลิงก์')}`)}
+const now=()=>new Date().toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'});
+const sure=(msg,a,id='',extra='')=>modal(`<p>${msg}</p>${extra}${B(a,'ยืนยัน',id,'gold')} ${B('close','ยกเลิก')}`);
+document.onclick=e=>{const b=e.target.closest('[data-a],#adm,#theme');if(!b)return;
+ if(b.id==='theme'){applyTheme(document.body.dataset.theme==='light'?'dark':'light');return}
+ if(b.id==='adm'){if(admin){admin=false;page='home';return render()}return modal(`<h2>ADMIN ACCESS</h2><p class="sub">กรุณากรอกรหัสผ่านเพื่อเข้าสู่ระบบจัดการเพลง</p><input id="em" type="text" autocomplete="username" placeholder="Username"><input id="pw" type="password" autocomplete="current-password" placeholder="Password"><p id="le" style="color:var(--no)"></p>${B('enter','เข้าสู่ระบบ','','gold')} ${B('show','แสดง/ซ่อนรหัส')} ${B('close','ยกเลิก')}`)}
+ const a=b.dataset.a,id=b.dataset.id;load();
+ if(a==='close')return $('dlg').close();
+ if(a==='retry'){ $('dlg').close();return pull() }
+ if(a==='ask')return S.open?askForm():null;
+ if(a==='check')return check();
+ if(a==='page'){page=id;return render()}
+ if(a==='show'){$('pw').type=$('pw').type==='password'?'text':'password';return}
+ if(a==='enter')return login();
+ if(a==='send')return send();
+ if(!admin)return;
+ const r=R(id),i=S.q.indexOf(id);
+ if(a==='no')return sure('ไม่อนุมัติเพลงนี้?','no2',id,'<input id="why" placeholder="เหตุผล (ไม่บังคับ)">');
+ if(a==='wipe')return sure('ลบรายการที่เล่นแล้ว ไม่อนุมัติ และนำออกจากคิว? ลบแล้วกู้คืนไม่ได้','wipe2');
+ if(a==='wipe2'){$('dlg').close();return wipe()}
+ if(a==='del')return sure('นำเพลงนี้ออกจากคิว?','del2',id);
+ if(a==='clear')return sure('ล้างคิวเพลงทั้งหมด?','clear2');
+ if((a==='ok'||a==='no2')&&r&&r.status==='Pending'){r.done=now();if(a==='ok'){r.status='Approved';r.ok=true;S.q.push(id);if(!S.now)next()}else{r.status='Rejected';r.why=$('why').value}}
+ if((a==='up'||a==='down')&&i>-1){const j=i+(a==='up'?-1:1);if(j>=0&&j<S.q.length)[S.q[i],S.q[j]]=[S.q[j],S.q[i]]}
+ if(a==='del2'&&i>-1){S.q.splice(i,1);r.status='Removed'}
+ if(a==='clear2'){S.q.forEach(x=>R(x).status='Removed');S.q=[]}
+ if(a==='play')S.play=!S.play&&(S.now?true:(next(),S.play));
+ if(a==='skip')next();
+ if(a==='stop'&&S.now){S.play=false;S.sec=0;if(ready&&cur){yt.pauseVideo();yt.seekTo(0,true)}}
+ if(a==='toggle')S.open=!S.open;
+ $('dlg').close();save()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){sync();if(admin&&S.play&&ready&&yt&&cur===S.now){try{yt.playVideo()}catch(e){}}}});
+document.onchange=e=>{if(e.target.id==='ft')f.t=e.target.value;else if(e.target.id==='fs')f.s=e.target.value;else return;render()};
+if(db){db.channel('mm-live').on('postgres_changes',{event:'*',schema:'public',table:'requests'},soon).on('postgres_changes',{event:'*',schema:'public',table:'state'},soon).subscribe(status=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')console.warn('Supabase Realtime:',status)});setInterval(pull,8000)}
+let lastProgressWrite=0;setInterval(()=>{if(!admin||!ready||!cur||!yt||typeof yt.getCurrentTime!=='function')return;if(cur!==S.now||!S.play)return;
+ S.sec=Math.floor(yt.getCurrentTime()||0);S.dur=Math.floor(yt.getDuration()||0);tick();const t=Date.now();if(t-lastProgressWrite>4000){lastProgressWrite=t;db.from('state').upsert({id:1,data:stateOf()},{onConflict:'id'}).then(({error})=>{if(error)fail(error)})}},1000);
+render();if(db)pull();else modal('<h2>โหลด Supabase ไม่สำเร็จ</h2><p>ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตและ URL ของไลบรารี Supabase</p>'+B('close','ปิด'));
+</script><script src="https://www.youtube.com/iframe_api"></script>
+</body></html>
