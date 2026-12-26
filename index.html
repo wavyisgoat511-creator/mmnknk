@@ -916,26 +916,34 @@ html body #yt.mini #yterr{display:none}
 html body #yt.mini #ytp{order:1;flex:none;width:64px!important;height:40px!important;border-radius:20px}
 html body #yt.mini #dctl{flex:none;gap:4px}
 html body #yt.mini button{width:36px;height:36px;min-height:36px}
-body:has(#yt:not([hidden])) main{padding-top:68px}
+html body #yt.card.bottom{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+@media (max-width:700px){html body #yt.card.bottom{bottom:calc(94px + env(safe-area-inset-bottom,0px))}}
 html body:has(#yt:not([hidden])) main{padding-bottom:116px}
+html body.dock-bottom:has(#yt:not([hidden])) main{padding-bottom:180px}
+/* smooth scroll, no sideways wobble */
+html body #yt.card{will-change:transform}
+html body main{overflow-x:hidden;touch-action:pan-y}
+html body #yt,html body #yt button{touch-action:none}
+@media (pointer:coarse){html body *,html body *::before,html body *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html body .art-wrap,html body .logo-box{animation:none}}
 </style>
-<script>{const d=document.getElementById('yt'),h=d.querySelector('.dock-title'),KEY='mm-island';
+<script>{const d=document.getElementById('yt'),h=d.querySelector('.dock-title'),KEY='mm-island2';
  const song=document.createElement('span');song.id='dsong';song.setAttribute('data-nt','');h.firstElementChild.prepend(song);
  const ctl=document.createElement('div');ctl.id='dctl';
  ctl.innerHTML='<button type="button" data-a="play" aria-label="เล่นหรือหยุด"></button><button type="button" data-a="skip" aria-label="ข้ามเพลง">⏭\uFE0E</button><button type="button" id="dsize"></button>';d.append(ctl);
  const [pp,,size]=ctl.children;
- let st={mini:true};try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+ let st={mini:true,bottom:true};try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
  const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
- const place=()=>{d.classList.toggle('mini',!!st.mini);size.textContent=st.mini?'⤢':'—';size.setAttribute('aria-label',st.mini?'ขยายเครื่องเล่น':'ย่อเครื่องเล่น');
-  if(st.x==null||d.hidden)return;
-  const w=Math.min(360,innerWidth-16);st.x=Math.max(8,Math.min(st.x,innerWidth-w-8));st.y=Math.max(8,Math.min(st.y,innerHeight-d.offsetHeight-8));
-  Object.assign(d.style,{left:st.x+'px',top:st.y+'px',translate:'none'})};
+ const place=()=>{d.classList.toggle('mini',!!st.mini);d.classList.toggle('bottom',!!st.bottom);document.body.classList.toggle('dock-bottom',!!st.bottom);size.textContent=st.mini?'⤢':'—';size.setAttribute('aria-label',st.mini?'ขยายเครื่องเล่น':'ย่อเครื่องเล่น')};
+ const drag=(dx,dy,x,y,w,h)=>{dx=Math.max(-x,Math.min(dx,innerWidth-w-x));dy=Math.max(-y,Math.min(dy,innerHeight-h-y));d.style.transform=`translate3d(${dx}px,${dy}px,0)`};
+ // ปล่อยแล้วเด้งเข้าขอบบนหรือล่างที่ใกล้ที่สุด
+ const snap=()=>{const a=d.getBoundingClientRect();st.bottom=a.top+a.height/2>innerHeight/2;d.style.cssText='';place();keep();const b=d.getBoundingClientRect();
+  if(!P.calm&&!matchMedia('(prefers-reduced-motion:reduce)').matches)d.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:'none'}],{duration:450,easing:'cubic-bezier(.22,1,.36,1)'})};
  const flip=()=>{st.mini=!st.mini;place();keep()};size.onclick=flip;
  let p=null,moved=false;
- h.addEventListener('pointerdown',e=>{const r=d.getBoundingClientRect();p=[e.clientX,e.clientY,r.left,r.top];moved=false;h.setPointerCapture(e.pointerId)});
- h.addEventListener('pointermove',e=>{if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];if(!moved&&Math.hypot(dx,dy)<6)return;moved=true;st.x=p[2]+dx;st.y=p[3]+dy;place()});
- h.addEventListener('pointerup',()=>{if(!p)return;p=null;moved?keep():flip()});h.addEventListener('pointercancel',()=>p=null);
+ d.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const tap=h.contains(e.target);const r=d.getBoundingClientRect();p=[e.clientX,e.clientY,r.left,r.top,tap,r.width,r.height];moved=false;d.setPointerCapture(e.pointerId)});
+ d.addEventListener('pointermove',e=>{if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];if(!moved&&Math.hypot(dx,dy)<6)return;moved=true;drag(dx,dy,p[2],p[3],p[5],p[6])});
+ d.addEventListener('pointerup',()=>{if(!p)return;const tap=p[4];p=null;if(moved)snap();else if(tap)flip()});d.addEventListener('pointercancel',()=>{p=null;if(moved)snap()});
  const show=()=>{const r=R(S.now),t=r?r.title:'MORNING MUSIC',i=S.play?'❚❚':'▶\uFE0E';if(song.textContent!==t)song.textContent=t;if(pp.textContent!==i)pp.textContent=i};
  setInterval(show,300);show();
- new MutationObserver(place).observe(d,{attributes:true,attributeFilter:['hidden']});addEventListener('resize',place);place()}</script>
+ place()}</script>
 </body></html>
